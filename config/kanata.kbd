@@ -1,0 +1,101 @@
+
+;; This is a comment
+#|
+This is 
+a 
+multiline comment
+|#
+
+(defcfg
+  process-unmapped-keys yes
+  delegate-to-first-layer yes
+  log-layer-changes yes
+  danger-enable-cmd yes
+  windows-altgr cancel-lctl-press
+)
+
+(defsrc
+  esc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft lsgt z    x    c    v    b    n    m    ,    .    /    rsft
+       lctl lmet lalt           spc            ralt menu prnt rctl
+)
+
+
+(deflayer base
+  @esc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  @caps a   s    d    f    g    h    j    k    l    ;    '    ret
+  @lsft XX  z    x    c    v    b    n    m    ,    .    /    @rsft
+       lctl lmet lalt           @spc           @ralt @menu @prnt rctl
+)
+
+(defalias
+  ;; commands
+  esc (cmd foot)
+
+  ;; layer holds
+  caps (tap-hold 200 200 esc (layer-while-held mod))
+  spc (tap-hold 200 200 spc (layer-while-held nav)) 
+
+  ;; layer switches
+
+
+    ;; press both shifts to enable CAPS
+  lsft (fork lsft caps (rsft))
+  rsft (fork rsft caps (lsft))
+
+
+    ;; disable AltGr interference
+  ralt lalt
+
+    ;; change middle right mod to match left
+  menu rmet
+  prnt rmet
+)
+
+(deflayermap (nav)
+  q S-1
+  w S-2
+  e S-3
+  r S-4
+  t S-5
+  y S-6
+  u S-7
+  i S-8
+  o S-9
+  p S-0
+
+  ;; @rmet1 prnt
+  ;; @rmet2 prnt
+  prnt prnt
+ 
+  ;; VIM "motions"
+  h left
+  j down
+  k up
+  l right
+  a end
+  0 home
+)
+
+(deflayermap (mod)
+  ;; esc (cmd wsl -d portalab --cd /srv/portalab) NOTE: not working yet
+  ret C-bspc
+  ;; ret bspc
+  ;; Easy vim window switching
+  h C-h
+  j C-j
+  k C-k
+  l C-l
+  r lrld        ;;live reload config
+  a (fork (unicode á) (unicode Á) (lsft rsft))
+  e (fork (unicode é) (unicode É) (lsft rsft))
+  i (fork (unicode í) (unicode Í) (lsft rsft))
+  o (fork (unicode ó) (unicode Ó) (lsft rsft))
+  u (fork (unicode ú) (unicode Ú) (lsft rsft))
+  n (fork (unicode ñ) (unicode Ñ) (lsft rsft))
+)

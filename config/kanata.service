@@ -1,0 +1,11 @@
+[Unit]
+Description=Kanata Service
+Requires=local-fs.target
+After=local-fs.target
+
+[Service]
+ExecStart=/home/tnk/repos/tnk/kanata/kanata_linux_cmd_allowed_x64 -c /home/tnk/repos/tnk/kanata/kanata.kbd
+Restart=no
+
+[Install]
+WantedBy=sysinit.target

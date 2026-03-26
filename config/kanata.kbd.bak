@@ -1,0 +1,63 @@
+
+;; This is a comment
+#|
+This is 
+a 
+multiline comment
+|#
+
+(defcfg
+  process-unmapped-keys yes
+  delegate-to-first-layer yes
+  log-layer-changes yes
+  danger-enable-cmd yes
+  windows-altgr cancel-lctl-press
+)
+
+(defsrc
+  esc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft lsgt z    x    c    v    b    n    m    ,    .    /    rsft
+       lctl lmet lalt           spc            ralt menu prnt rctl
+)
+
+
+(deflayer base
+  @esc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  @caps a   s    d    f    g    h    j    k    l    ;    '    ret
+  @lsft XX  z    x    c    v    b    n    m    ,    .    /    @rsft
+       lctl lmet lalt           @spc           @ralt lmet lmet rctl
+)
+
+(defalias
+  esc (cmd wt)
+  caps (tap-hold 200 200 esc (layer-while-held mod))
+  lsft (fork lsft caps (rsft))
+  rsft (fork rsft caps (lsft))
+  spc (tap-hold 200 200 spc (layer-while-held nav)) 
+  menu lmet
+  prnt lmet
+  ralt lalt
+)
+  
+(deflayermap (nav)
+  h left
+  j down 
+  k up
+  l right
+)
+
+(deflayermap (mod)
+  esc (cmd wsl -d portalab --cd /srv/portalab) ;;not working yet
+  r lrld        ;;live reload config
+  a (fork (unicode á) (unicode Á) (lsft rsft))
+  e (fork (unicode é) (unicode É) (lsft rsft))
+  i (fork (unicode í) (unicode Í) (lsft rsft))
+  o (fork (unicode ó) (unicode Ó) (lsft rsft))
+  u (fork (unicode ú) (unicode Ú) (lsft rsft))
+  n (fork (unicode ñ) (unicode Ñ) (lsft rsft))
+)
